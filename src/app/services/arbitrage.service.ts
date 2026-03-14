@@ -85,19 +85,19 @@ export class ArbitrageService {
       'XDCUSDT'
     );
 
-    let xdcUSDTMexc = this.symbolManagerService.getSymbol(
-      TradeInterface.MEXCApi,
-      Segment.MEXC,
+    let xdcUSDTGateIO = this.symbolManagerService.getSymbol(
+      TradeInterface.GateIOApi,
+      Segment.GateIO,
       'XDCUSDT'
     );
 
 
     let xdcAutoOrder = false;
 
-    if (xdcUSDTBitrue && xdcUSDTMexc) {
+    if (xdcUSDTBitrue && xdcUSDTGateIO) {
       let arbitragePair = new ArbitragePair(
         MarketDataContainer.empty(xdcUSDTBitrue),
-        MarketDataContainer.empty(xdcUSDTMexc),
+        MarketDataContainer.empty(xdcUSDTGateIO),
         undefined,
         5000,
         10000,
@@ -117,9 +117,9 @@ export class ArbitrageService {
       this.arbitragePairs.push(arbitragePair);
     }
 
-    if (xdcUSDTBitrue && xdcUSDTMexc) {
+    if (xdcUSDTBitrue && xdcUSDTGateIO) {
       let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(xdcUSDTMexc),
+        MarketDataContainer.empty(xdcUSDTGateIO),
         MarketDataContainer.empty(xdcUSDTBitrue),
         undefined,
         5000,
