@@ -145,26 +145,7 @@ export class GateIOApiInteractiveService {
   private pingPongIntervalMarketDataSocket: any;
   private pingPongIntervalInteractiveSocket: any;
   symbols: string[] = [
-    'XRPUSDT',
-    //'QNTUSDT',
-    'XDCUSDT',
-    'FLRUSDT',
-    'SOLUSDT',
-    // 'BNBUSDT',
-    // 'TRXUSDT',
-    'HYPEUSDT',
-    'XLMUSDT',
-    // 'LTCUSDT',
-    // 'AVAXUSDT',
-    // 'SUIUSDT',
-    // 'DOTUSDT',
-    // 'UNIUSDT',
-    // 'ALGOUSDT',
-    // 'ONDOUSDT',
-    // 'CROUSDT',
-    // 'DOGEUSDT',
-    // 'ADAUSDT',
-    'ASTERUSDT'
+    'XDCUSDT'
   ];
 
   constructor(

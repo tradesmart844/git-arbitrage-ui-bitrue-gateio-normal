@@ -79,26 +79,7 @@ export class BitrueInteractiveService implements IInteractiveEngine {
   marketDataSockets: Map<string, WebSocket> = new Map<string, WebSocket>();
   appSubscription: Subscription | undefined;
   symbols: string[] = [
-    'XRPUSDT',
-    //'QNTUSDT',
-    'XDCUSDT',
-    'FLRUSDT',
-    'SOLUSDT',
-    // 'BNBUSDT',
-    // 'TRXUSDT',
-    'HYPEUSDT',
-    'XLMUSDT',
-    // 'LTCUSDT',
-    // 'AVAXUSDT',
-    // 'SUIUSDT',
-    // 'DOTUSDT',
-    // 'UNIUSDT',
-    // 'ALGOUSDT',
-    // 'ONDOUSDT',
-    // 'CROUSDT',
-    // 'DOGEUSDT',
-    // 'ADAUSDT',
-    'ASTERUSDT'
+    'XDCUSDT'
   ];
 
   constructor(
@@ -161,8 +142,8 @@ export class BitrueInteractiveService implements IInteractiveEngine {
       let result = await this.httpClient
         .get<any>(`${this.apiUrl}/v1/time`, {
           headers: {
-            //origin: 'http://192.168.1.25:4204',
-            //referer: 'http://192.168.1.25:4204',
+            //origin: 'http://192.168.1.25:4205',
+            //referer: 'http://192.168.1.25:4205',
             //origin: `http://192.168.1.6:4200`,
             //referer: 'http://192.168.1.6:4200',
             //origin: 'https://openapi.bitrue.com',

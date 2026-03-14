@@ -72,8 +72,8 @@ export class AppService {
       let result = await this.httpClient
         .get<any>(`http://192.168.1.25:4000/orders/alert/profit`, {
           headers: {
-            //origin: 'http://192.168.1.25:4204',
-            //referer: 'http://192.168.1.25:4204',
+            //origin: 'http://192.168.1.25:4205',
+            //referer: 'http://192.168.1.25:4205',
             //origin: `http://192.168.1.6:4200`,
             //referer: 'http://192.168.1.6:4200',
             //origin: 'https://openapi.bitrue.com',
@@ -94,8 +94,8 @@ export class AppService {
       let result = await this.httpClient
         .get<any>(`http://192.168.1.25:4000/orders/alert/partial`, {
           headers: {
-            //origin: 'http://192.168.1.25:4204',
-            //referer: 'http://192.168.1.25:4204',
+            //origin: 'http://192.168.1.25:4205',
+            //referer: 'http://192.168.1.25:4205',
             //origin: `http://192.168.1.6:4200`,
             //referer: 'http://192.168.1.6:4200',
             //origin: 'https://openapi.bitrue.com',

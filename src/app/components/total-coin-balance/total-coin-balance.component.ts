@@ -38,27 +38,7 @@ export class TotalCoinBalanceComponent implements OnInit, OnDestroy {
   ];
 
   preferedSymbols: string[] = [
-    'USDT',
-    'XRP',
-    'QNT',
-    'XDC',
-    'FLR',
-    'SOL',
-    // 'BNB',
-    // 'TRX',
-    'HYPE',
-    // 'XLM',
-    // 'LTC',
-    // 'AVAX',
-    // 'SUI',
-    // 'DOT',
-    // 'UNI',
-    // 'ALGO',
-    // 'ONDO',
-    // 'CRO',
-    // 'DOGE',
-    // 'ADA',
-    'ASTER'
+    'XDC'
   ];
   displayDialog: boolean = false;
   selectedCoin: string = '';

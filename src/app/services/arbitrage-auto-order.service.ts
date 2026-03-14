@@ -149,22 +149,11 @@ export class ArbitrageAutoOrderService {
     }
 
     private handleArbitrageAlert(arbitragePair: ArbitragePair): void {
-        // Determine if this is a borrow-to-arbitrage flow.
-        // If it is, this service should NOT handle order placement.
-        const isBorrowToArbitrage = arbitragePair.placeAutoBuyOrder &&
-            arbitragePair.sellMarketDataContainer.symbol.tradeInterface === TradeInterface.GateIOApi;
-
-        if (isBorrowToArbitrage) {
-            HelperUtil.logInfo(`[ArbitrageAutoOrderService] Arbitrage pair ${arbitragePair.getUniqueKey()} is a borrow-to-arbitrage flow. Skipping auto order placement.`);
-            return; // Exit early, let ArbitrageService handle this flow
-        }
-
-        // Continue with existing auto-order logic for non-borrow-to-arbitrage pairs
         if (!arbitragePair.placeAutoBuyOrder) {
             return;
         }
 
-        //Clone the arbitrage pair (move this after the borrow flow check)
+        //Clone the arbitrage pair
         let arbitragePairClone = cloneDeep(arbitragePair);
 
         // Check if this arbitrage pair is already being processed to prevent duplicates
@@ -175,29 +164,13 @@ export class ArbitrageAutoOrderService {
         this.arbitragePairs.set(arbitragePairClone.getUniqueKey(), arbitragePairClone);
 
         //Check for available batches
-        const isBorrowFlow = arbitragePairClone.placeAutoBuyOrder && arbitragePairClone.sellMarketDataContainer.symbol.tradeInterface === TradeInterface.GateIOApi;
-
-
-        HelperUtil.logInfo(`isBorrowFlow: ${isBorrowFlow}`);
-        HelperUtil.logInfo(`Auto Order: ${arbitragePairClone.placeAutoBuyOrder}`);
-        HelperUtil.logInfo(`Buy side symbol info: ${JSON.stringify(arbitragePairClone.buyMarketDataContainer.symbol)}`);
-        HelperUtil.logInfo(`Sell side symbol info: ${JSON.stringify(arbitragePairClone.sellMarketDataContainer.symbol)}`);
-
-        // For borrow flow, only check buy-side USDT. For others, check both.
-        if (isBorrowFlow) {
-            if (this.arbitrageService.getAvailableBatches(arbitragePairClone) === 0) {
-                console.log('No available buy batches for borrow-to-arbitrage pair:', arbitragePairClone.getUniqueKey());
-                return;
-            }
-        } else {
-            if (this.arbitrageService.getAvailableBatches(arbitragePairClone) === 0 || this.arbitrageService.getAvailableSellBatches(arbitragePairClone) === 0) {
-                console.log('No available batches for arbitrage pair:', arbitragePairClone.getUniqueKey());
-                return;
-            }
+        if (this.arbitrageService.getAvailableBatches(arbitragePairClone) === 0 || this.arbitrageService.getAvailableSellBatches(arbitragePairClone) === 0) {
+            console.log('No available batches for arbitrage pair:', arbitragePairClone.getUniqueKey());
+            return;
         }
 
         // Generate a unique magic number for this arbitrage pair
-        let magicNumber = 't-' + HelperUtil.generateRandomAlphanumeric(27);
+        let magicNumber = HelperUtil.generateRandomAlphanumeric(32);
         arbitragePairClone.magicNumber = magicNumber;
         arbitragePairClone.isBeingProcessed = true;
 
@@ -327,7 +300,13 @@ export class ArbitrageAutoOrderService {
             // Bitrue uses specific step sizes defined in their filters
             // The lotSize already contains this information from when the symbols were loaded
             precision = Math.log10(1 / symbol.lotSize);
-        } else {
+        }
+        else if (symbol.tradeInterface === TradeInterface.GateIOApi) {
+            // Gate.io uses specific step sizes defined in their filters
+            // The lotSize already contains this information from when the symbols were loaded
+            precision = Math.log10(1 / symbol.lotSize);
+        }
+        else {
             // Default to 4 decimal places if unknown
             precision = 4;
         }

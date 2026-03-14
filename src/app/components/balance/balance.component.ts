@@ -34,27 +34,7 @@ export class BalanceComponent implements OnInit, OnDestroy {
   totalCoinBalance: { coin: string; balance: number }[] = [];
 
   preferedSymbols: string[] = [
-    'USDT',
-    'XRP',
-    'QNT',
-    'XDC',
-    'FLR',
-    'SOL',
-    // 'BNB',
-    // 'TRX',
-    'HYPE',
-    // 'XLM',
-    // 'LTC',
-    // 'AVAX',
-    // 'SUI',
-    // 'DOT',
-    // 'UNI',
-    // 'ALGO',
-    // 'ONDO',
-    // 'CRO',
-    // 'DOGE',
-    // 'ADA',
-    'ASTER'
+    'XDC'
   ];
 
   constructor(

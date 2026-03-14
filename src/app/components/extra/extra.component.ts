@@ -181,7 +181,7 @@ export class ExtraComponent implements OnInit, OnDestroy {
   }
 
   async resetBorrowQueue() {
-    this.arbitrageService.resetBorrowQueue();
+    //this.arbitrageService.resetBorrowQueue();
   }
 
   async lockXRP() {

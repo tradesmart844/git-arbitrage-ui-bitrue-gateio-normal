@@ -70,710 +70,73 @@ export class ArbitrageService {
   }
 
   async resetBorrowQueue() {
-    if (this.allowBorrowQueue) {
-      this.allowBorrowQueue = false;
-    }
-    else {
-      this.allowBorrowQueue = true;
-    }
+    // if (this.allowBorrowQueue) {
+    //   this.allowBorrowQueue = false;
+    // }
+    // else {
+    //   this.allowBorrowQueue = true;
+    // }
   }
 
   async onAppReady(message: string) {
-    let xrpUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'XRPUSDT'
-    );
-    let xrpUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'XRPUSDT'
-    );
-    let xdcUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'XDCUSDT'
-    );
     let xdcUSDTBitrue = this.symbolManagerService.getSymbol(
       TradeInterface.BiTrueApi,
       Segment.BiTrue,
       'XDCUSDT'
     );
-    let flrUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'FLRUSDT'
-    );
-    let flrUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'FLRUSDT'
-    );
-    let solUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'SOLUSDT'
-    );
-    let solUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'SOLUSDT'
-    );
-    let bnbUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'BNBUSDT'
-    );
-    let bnbUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'BNBUSDT'
-    );
-    let hypeUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'HYPEUSDT'
-    );
-    let hypeUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'HYPEUSDT'
-    );
-    let xlmUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'XLMUSDT'
-    );
-    let xlmUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'XLMUSDT'
-    );
-    let ltcUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'LTCUSDT'
-    );
-    let ltcUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'LTCUSDT'
-    );
-    let avaxUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'AVAXUSDT'
-    );
-    let avaxUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'AVAXUSDT'
-    );
-    let trxUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'TRXUSDT'
-    );
-    let trxUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'TRXUSDT'
-    );
-    let suiUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'SUIUSDT'
-    );
-    let suiUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'SUIUSDT'
-    );
-    let dotUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'DOTUSDT'
-    );
-    let dotUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'DOTUSDT'
-    );
-    let uniUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'UNIUSDT'
-    );
-    let uniUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'UNIUSDT'
-    );
-    let algoUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'ALGOUSDT'
-    );
-    let algoUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'ALGOUSDT'
-    );
-    let ondoUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'ONDOUSDT'
-    );
-    let ondoUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'ONDOUSDT'
-    );
-    let croUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'CROUSDT'
-    );
-    let croUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'CROUSDT'
-    );
-    let dogeUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'DOGEUSDT'
-    );
-    let dogeUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'DOGEUSDT'
-    );
-    let adaUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'ADAUSDT'
-    );
-    let adaUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'ADAUSDT'
-    );
-    let asterUSDTBitrue = this.symbolManagerService.getSymbol(
-      TradeInterface.BiTrueApi,
-      Segment.BiTrue,
-      'ASTERUSDT'
-    );
-    let asterUSDTGateIO = this.symbolManagerService.getSymbol(
-      TradeInterface.GateIOApi,
-      Segment.GateIO,
-      'ASTERUSDT'
+
+    let xdcUSDTMexc = this.symbolManagerService.getSymbol(
+      TradeInterface.MEXCApi,
+      Segment.MEXC,
+      'XDCUSDT'
     );
 
-    let xrpAutoOrder = true;
-    let xdcAutoOrder = true;
-    let flrAutoOrder = true;
-    let solAutoOrder = true;
-    let bnbAutoOrder = true;
-    let hypeAutoOrder = true;
-    let xlmAutoOrder = true;
-    let ltcAutoOrder = true;
-    let avaxAutoOrder = true;
-    let trxAutoOrder = true;
-    let suiAutoOrder = true;
-    let dotAutoOrder = true;
-    let uniAutoOrder = true;
-    let algoAutoOrder = true;
-    let ondoAutoOrder = true;
-    let croAutoOrder = true;
-    let dogeAutoOrder = true;
-    let adaAutoOrder = true;
-    let asterAutoOrder = true;
 
-    if (xrpUSDTGateIO && xrpUSDTBitrue) {
+    let xdcAutoOrder = false;
+
+    if (xdcUSDTBitrue && xdcUSDTMexc) {
       let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(xrpUSDTGateIO),
-        MarketDataContainer.empty(xrpUSDTBitrue),
-        undefined,
-        500,
-        5000,
-        0,
-        0,
-        true,
-        false,
-        0.5,
-        800,
-        false,
-        xrpAutoOrder,
-        5
-      );
-
-      arbitragePair.targetAlertAtMarket = 2;
-      this.arbitragePairs.push(arbitragePair);
-    }
-
-    if (xdcUSDTGateIO && xdcUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(xdcUSDTGateIO),
         MarketDataContainer.empty(xdcUSDTBitrue),
+        MarketDataContainer.empty(xdcUSDTMexc),
         undefined,
-        4500,
+        5000,
         10000,
         0,
-        1,
+        0,
         true,
         false,
-        2,
-        800,
+        12,
+        200,
         false,
         xdcAutoOrder,
         2
       );
 
-      arbitragePair.targetAlertAtMarket = 3;
+      arbitragePair.targetAlertAtMarket = 0.8;
+
       this.arbitragePairs.push(arbitragePair);
     }
 
-    if (xdcUSDTGateIO && xdcUSDTBitrue) {
+    if (xdcUSDTBitrue && xdcUSDTMexc) {
       let arbitragePair = new ArbitragePair(
+        MarketDataContainer.empty(xdcUSDTMexc),
         MarketDataContainer.empty(xdcUSDTBitrue),
-        MarketDataContainer.empty(xdcUSDTGateIO),
         undefined,
-        4500,
-        10000,
+        5000,
+        8000,
         0,
-        1,
+        0,
+        true,
         false,
-        false,
-        2,
-        800,
+        10,
+        200,
         false,
         xdcAutoOrder,
         2
       );
 
-      arbitragePair.targetAlertAtMarket = 0.2;
-      this.arbitragePairs.push(arbitragePair);
-    }
+      arbitragePair.targetAlertAtMarket = 0.8;
 
-    if (flrUSDTGateIO && flrUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(flrUSDTGateIO),
-        MarketDataContainer.empty(flrUSDTBitrue),
-        undefined,
-        80000,
-        160000,
-        0,
-        1,
-        true,
-        false,
-        10,
-        800,
-        false,
-        flrAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 2;
-      this.arbitragePairs.push(arbitragePair);
-    }
-
-    if (flrUSDTBitrue && flrUSDTGateIO) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(flrUSDTBitrue),
-        MarketDataContainer.empty(flrUSDTGateIO),
-        undefined,
-        80000,
-        160000,
-        0,
-        1,
-        false,
-        false,
-        10,
-        800,
-        false,
-        flrAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 1;
-      this.arbitragePairs.push(arbitragePair);
-    }
-    // if (xdcUSDTBitrue && xdcUSDTGateIO) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(xdcUSDTBitrue),
-    //     MarketDataContainer.empty(xdcUSDTGateIO),
-    //     undefined,
-    //     8000,
-    //     16000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     2,
-    //     400,
-    //     false,
-    //     xdcAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 0.7;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    if (solUSDTGateIO && solUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(solUSDTGateIO),
-        MarketDataContainer.empty(solUSDTBitrue),
-        undefined,
-        5000,
-        12000,
-        0,
-        0,
-        true,
-        false,
-        0.2,
-        this.usdtBalance,
-        false,
-        solAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 1;
-      this.arbitragePairs.push(arbitragePair);
-    }
-
-    // if (bnbUSDTGateIO && bnbUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(bnbUSDTGateIO),
-    //     MarketDataContainer.empty(bnbUSDTBitrue),
-    //     undefined,
-    //     1,
-    //     2,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     0.003,
-    //     this.usdtBalance,
-    //     false,
-    //     bnbAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 0.7;
-
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    if (hypeUSDTGateIO && hypeUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(hypeUSDTGateIO),
-        MarketDataContainer.empty(hypeUSDTBitrue),
-        undefined,
-        25,
-        50,
-        0,
-        0,
-        true,
-        false,
-        0.03,
-        this.usdtBalance,
-        false,
-        hypeAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 2;
-
-      this.arbitragePairs.push(arbitragePair);
-    }
-
-    if (xlmUSDTGateIO && xlmUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(xlmUSDTGateIO),
-        MarketDataContainer.empty(xlmUSDTBitrue),
-        undefined,
-        3000,
-        6000,
-        0,
-        0,
-        true,
-        false,
-        2,
-        this.usdtBalance,
-        false,
-        xlmAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 0.7;
-
-      this.arbitragePairs.push(arbitragePair);
-    }
-
-    // if (ltcUSDTGateIO && ltcUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(ltcUSDTGateIO),
-    //     MarketDataContainer.empty(ltcUSDTBitrue),
-    //     undefined,
-    //     9,
-    //     18,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     0.004,
-    //     this.usdtBalance,
-    //     false,
-    //     ltcAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1;
-
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (avaxUSDTGateIO && avaxUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(avaxUSDTGateIO),
-    //     MarketDataContainer.empty(avaxUSDTBitrue),
-    //     undefined,
-    //     1,
-    //     2,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     0.025,
-    //     this.usdtBalance,
-    //     false,
-    //     avaxAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (trxUSDTGateIO && trxUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(trxUSDTGateIO),
-    //     MarketDataContainer.empty(trxUSDTBitrue),
-    //     undefined,
-    //     2800,
-    //     5600,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     7,
-    //     this.usdtBalance,
-    //     false,
-    //     trxAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (suiUSDTGateIO && suiUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(suiUSDTGateIO),
-    //     MarketDataContainer.empty(suiUSDTBitrue),
-    //     undefined,
-    //     500,
-    //     100,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     0.3,
-    //     this.usdtBalance,
-    //     false,
-    //     suiAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (dotUSDTGateIO && dotUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(dotUSDTGateIO),
-    //     MarketDataContainer.empty(dotUSDTBitrue),
-    //     undefined,
-    //     300,
-    //     600,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     0.3,
-    //     this.usdtBalance,
-    //     false,
-    //     dotAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 0.7;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (uniUSDTGateIO && uniUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(uniUSDTGateIO),
-    //     MarketDataContainer.empty(uniUSDTBitrue),
-    //     undefined,
-    //     120,
-    //     240,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     1.1,
-    //     this.usdtBalance,
-    //     false,
-    //     uniAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 2;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (algoUSDTGateIO && algoUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(algoUSDTGateIO),
-    //     MarketDataContainer.empty(algoUSDTBitrue),
-    //     undefined,
-    //     5000,
-    //     1000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     3,
-    //     this.usdtBalance,
-    //     false,
-    //     algoAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 0.7;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (ondoUSDTGateIO && ondoUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(ondoUSDTGateIO),
-    //     MarketDataContainer.empty(ondoUSDTBitrue),
-    //     undefined,
-    //     1500,
-    //     3000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     14,
-    //     this.usdtBalance,
-    //     false,
-    //     ondoAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 2;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (croUSDTGateIO && croUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(croUSDTGateIO),
-    //     MarketDataContainer.empty(croUSDTBitrue),
-    //     undefined,
-    //     7000,
-    //     14000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     50,
-    //     this.usdtBalance,
-    //     false,
-    //     croAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1.5;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (dogeUSDTGateIO && dogeUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(dogeUSDTGateIO),
-    //     MarketDataContainer.empty(dogeUSDTBitrue),
-    //     undefined,
-    //     5000,
-    //     10000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     5,
-    //     this.usdtBalance,
-    //     false,
-    //     dogeAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 0.7;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    // if (adaUSDTGateIO && adaUSDTBitrue) {
-    //   let arbitragePair = new ArbitragePair(
-    //     MarketDataContainer.empty(adaUSDTGateIO),
-    //     MarketDataContainer.empty(adaUSDTBitrue),
-    //     undefined,
-    //     1000,
-    //     2000,
-    //     0,
-    //     0,
-    //     true,
-    //     false,
-    //     7,
-    //     this.usdtBalance,
-    //     false,
-    //     adaAutoOrder,
-    //     2
-    //   );
-
-    //   arbitragePair.targetAlertAtMarket = 1;
-    //   this.arbitragePairs.push(arbitragePair);
-    // }
-
-    if (asterUSDTGateIO && asterUSDTBitrue) {
-      let arbitragePair = new ArbitragePair(
-        MarketDataContainer.empty(asterUSDTGateIO),
-        MarketDataContainer.empty(asterUSDTBitrue),
-        undefined,
-        800,
-        2000,
-        0,
-        0,
-        true,
-        false,
-        1,
-        this.usdtBalance,
-        false,
-        asterAutoOrder,
-        2
-      );
-
-      arbitragePair.targetAlertAtMarket = 1;
       this.arbitragePairs.push(arbitragePair);
     }
 
@@ -1025,45 +388,8 @@ export class ArbitrageService {
 
       if (isUpdate) {
         arbitragePair.calculate();
-        this.onArbitrageUpdate(); // Always update UI/data after calculation
-
-        // Determine if this is a borrow-to-arbitrage opportunity that also qualifies for a market alert
-        const isBorrowToArbitrageCandidate =
-          arbitragePair.placeAutoBuyOrder && // Flag for borrow flow (using placeAutoBuyOrder as the indicator)
-          arbitragePair.sellMarketDataContainer.symbol.tradeInterface === TradeInterface.GateIOApi && // Sell side is Gate.io
-          arbitragePair.isMarketAlert && // Market alert is enabled for this pair
-          arbitragePair.profitPerAtMarketPrice > arbitragePair.targetAlertAtMarket; // Profit condition met for market alert
-
-        if (isBorrowToArbitrageCandidate) {
-          // If it's a borrow-to-arbitrage candidate AND meets market alert conditions, add to borrow queue ONLY
-          const isInQueue = this.borrowFlowQueue.some(pair => pair.getUniqueKey() === arbitragePair.getUniqueKey());
-          const isCurrentlyProcessing = this.isBorrowFlowInProgress && (this.borrowFlowQueue[0]?.getUniqueKey() === arbitragePair.getUniqueKey());
-
-          // If auto-queuing is enabled AND conditions are met, add to borrow queue
-          if (this.enableAutoQueuingForBorrowFlow && !isInQueue && !isCurrentlyProcessing && this.hasSufficientFundsForBuy(arbitragePair)) {
-            this.addToBorrowQueue(arbitragePair);
-          } else if (!this.hasSufficientFundsForBuy(arbitragePair)) {
-            HelperUtil.logWarn(`[ArbitrageService] Insufficient USDT balance on Bitrue for buy side of ${arbitragePair.pairName}. Skipping borrow queue.`);
-          }
-
-          // Always emit a sound alert if it's a borrow-to-arbitrage candidate and conditions are met
-          if (this.hasSufficientFundsForBuy(arbitragePair)) {
-            this.appService.appEvents.emit({
-              MessageType: MessageTypes.ARBITRAGE_PROFIT_MARKET_SOUND_ALERT, // NEW: Sound alert only
-              Data: arbitragePair,
-            });
-          }
-          // IMPORTANT: DO NOT call this.raiseAlert(arbitragePair) here for borrow-to-arbitrage candidates.
-          // This ensures ArbitrageAutoOrderService is NOT triggered for these pairs.
-        } else {
-          if (arbitragePair.placeAutoBuyOrder && arbitragePair.isMarketAlert && arbitragePair.profitPerAtMarketPrice > arbitragePair.targetAlertAtMarket) {
-            this.raiseAlert(arbitragePair);
-            this.appService.appEvents.emit({
-              MessageType: MessageTypes.ARBITRAGE_PROFIT_MARKET_SOUND_ALERT,
-              Data: arbitragePair,
-            });
-          }
-        }
+        this.raiseAlert(arbitragePair);
+        this.onArbitrageUpdate();
       }
     }
   }

@@ -36,13 +36,13 @@
     [disabled]="processingPairsCount === 0"
     (click)="clearProcessingPairs()"
   ></button> -->
-  <button
+  <!-- <button
     pButton
     type="button"
     label="RESET_BORROW_QUEUE"
     class="p-button-sm"
     (click)="resetBorrowQueue()"
-  ></button>
-  <span [ngClass]="{'text-green': arbitrageService.allowBorrowQueue, 'text-red': !arbitrageService.allowBorrowQueue}"> ({{ arbitrageService.allowBorrowQueue ? 'ENABLED' : 'DISABLED' }})</span>
+  ></button> -->
+  <!-- <span [ngClass]="{'text-green': arbitrageService.allowBorrowQueue, 'text-red': !arbitrageService.allowBorrowQueue}"> ({{ arbitrageService.allowBorrowQueue ? 'ENABLED' : 'DISABLED' }})</span> -->
   {{ TradeInterface[tradeInterface] }}
 </span>
