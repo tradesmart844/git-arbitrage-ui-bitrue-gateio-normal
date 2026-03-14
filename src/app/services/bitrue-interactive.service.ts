@@ -872,6 +872,11 @@ export class BitrueInteractiveService implements IInteractiveEngine {
                     MessageType: MessageTypes.ORDER_UPDATE_EVENT,
                     Data: order,
                   });
+
+                  this.appService.appEvents.emit({
+                    MessageType: MessageTypes.ORDER_PARTIAL_FILL_EVENT,
+                    Data: order,
+                  });
                 }
               }
               break;
